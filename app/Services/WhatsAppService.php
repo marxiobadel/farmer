@@ -63,6 +63,12 @@ class WhatsAppService
             $response->throw();
         }
 
+        Log::info('WhatsApp Cloud API Request succeded', [
+            'status' => $response->status(),
+            'response' => $response->json(),
+            'payload' => $payload,
+        ]);
+
         return $response->json();
     }
 
